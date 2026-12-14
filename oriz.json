@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oriz.in/oriz.schema.json",
+  "name": "Watch",
+  "path": "/watch/",
+  "category": "watch",
+  "description": "The watch category for ORIZ. Video and live viewing guides. Status: coming soon.",
+  "status": "live",
+  "icon": "folder",
+  "items": [
+    {
+      "name": ".gitkeep",
+      "path": "/watch/.gitkeep/",
+      "status": "planned"
+    },
+    {
+      "name": "order",
+      "path": "/watch/order/",
+      "status": "live"
+    }
+  ]
+}
