@@ -1,0 +1,3 @@
+[submodule "subs/oriz-watch-order"]
+	path = subs/oriz-watch-order
+	url = https://github.com/chirag127/oriz-watch-order.git
