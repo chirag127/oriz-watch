@@ -1,5 +1,6 @@
 # oriz-watch
 
-ORIZ watch category. Status: Coming soon.
+The watch category for ORIZ. Video and live viewing guides. Status: coming soon.
 
-Part of the ORIZ site. The category covers video and live viewing guides.
+- site/ is the Astro site for this category.
+- subs/ holds child repos (none yet).
