@@ -1,10 +1,55 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+
+const checked = '2026-12-13';
+const paid = [
+  { n: 'Netflix', u: 'https://www.netflix.com/in/', p: 'Mobile Rs 149 per month. Basic 199, Standard 499, Premium 649.', ads: 'No ads on any plan.', best: 'Originals, global series and films.', tag: 'VERIFIED' },
+  { n: 'Prime Video', u: 'https://www.primevideo.com/', p: 'Prime Lite Rs 799 per year. Prime Rs 299 per month or 1,499 per year.', ads: 'Lite has ads.', best: 'Value, Amazon Originals, rentals, add-on channels.', tag: 'VERIFIED' },
+  { n: 'SonyLIV', u: 'https://www.sonyliv.com/subscription', p: 'Mobile Only Rs 699 per year. LIV Premium Rs 1,499 per year.', ads: 'Both plans have ads.', best: 'Sports, Indian originals.', tag: 'VERIFIED' },
+  { n: 'JioHotstar', u: 'https://www.hotstar.com/in', p: 'Mobile about Rs 79 per month. Super 149, Premium 299.', ads: 'Mobile and Super have ads.', best: 'Live cricket, Disney, Star and HBO content.', tag: 'LIKELY' },
+  { n: 'ZEE5', u: 'https://www.zee5.com/', p: 'All Access about Rs 1,499 per year.', ads: 'Live TV has ads.', best: 'Hindi and regional serials, live TV.', tag: 'LIKELY' },
+  { n: 'aha', u: 'https://www.aha.video/', p: 'Free and paid tiers. Paid from about Rs 399 per year.', ads: 'Gold plan is ad-free.', best: 'Telugu and Tamil originals.', tag: 'LIKELY' },
+  { n: 'Sun NXT', u: 'https://www.sunnxt.com/', p: 'Basic about Rs 579 per year.', ads: 'Basic has ads.', best: 'South Indian films and Sun TV shows.', tag: 'LIKELY' },
+];
+const free = [
+  { n: 'YouTube (official channels only)', u: 'https://www.youtube.com/', d: 'Free with ads. Only uploads from the rights holder are legal.' },
+  { n: 'MX Player by Prime Video', u: 'https://www.primevideo.com/', d: 'Free "Free to Me" tab, no sign-up needed.' },
+  { n: 'WAVES (Prasar Bharati)', u: 'https://prasarbharati.gov.in/en/waves/', d: 'Doordarshan and Akashvani archives, live TV, content in 26+ languages.' },
+  { n: 'JioHotstar free section', u: 'https://www.hotstar.com/in', d: 'A small "Free For You" section.' },
+];
+const learn = [
+  { n: 'NPTEL', u: 'https://nptel.ac.in/', d: 'IIT and IISc courses free. Optional exam Rs 1,000 per course.' },
+  { n: 'SWAYAM', u: 'https://swayam.gov.in/', d: 'Ministry of Education course hub.' },
+  { n: 'SWAYAM Prabha', u: 'https://www.swayamprabha.gov.in/', d: 'Free educational DTH channels.' },
+];
 ---
 
-<BaseLayout title="Watch">
+<BaseLayout title="Watch" description="Reviews of the best legal places to watch in India, plus watch orders.">
   <main class="mx-auto w-full max-w-4xl px-4 py-8">
     <h1 class="text-3xl font-bold tracking-tight">Watch</h1>
-    <p class="mt-2 text-lg text-muted-foreground">Video and live viewing guides. Coming soon.</p>
+    <p class="mt-2 text-lg">The best legal places to watch in India. Use the official app or site. Do not use unofficial streams.</p>
+    <p class="mt-2"><a class="text-lg font-medium underline" href="/watch/order/">Watch orders for 20 franchises, with a watchlist</a></p>
+    <p class="mt-2 text-sm text-muted-foreground">Prices last checked {checked}. Prices change often. LIKELY means a third-party source; check the official page.</p>
+
+    <h2 class="mt-8 text-2xl font-semibold">Paid apps</h2>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+      {paid.map((s) => (
+        <li class="rounded-lg border p-4">
+          <a class="text-lg font-medium underline" rel="noopener" href={s.u}>{s.n}</a>
+          <p>{s.p}</p><p>{s.ads}</p><p>Best for: {s.best}</p>
+          <p class="text-sm text-muted-foreground">Evidence: {s.tag}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="mt-8 text-2xl font-semibold">Free and legal</h2>
+    <ul class="mt-4 space-y-2">
+      {free.map((s) => <li><a class="underline" rel="noopener" href={s.u}>{s.n}</a>: {s.d}</li>)}
+    </ul>
+
+    <h2 class="mt-8 text-2xl font-semibold">Learning video</h2>
+    <ul class="mt-4 space-y-2">
+      {learn.map((s) => <li><a class="underline" rel="noopener" href={s.u}>{s.n}</a>: {s.d}</li>)}
+    </ul>
   </main>
 </BaseLayout>
