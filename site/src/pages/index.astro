@@ -1,4 +1,6 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
+import { GiftIcon, GraduationCapIcon, ListOrderedIcon, TvIcon } from 'lucide-react';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 
 const checked = '2026-12-13';
@@ -22,34 +24,39 @@ const learn = [
   { n: 'SWAYAM', u: 'https://swayam.gov.in/', d: 'Ministry of Education course hub.' },
   { n: 'SWAYAM Prabha', u: 'https://www.swayamprabha.gov.in/', d: 'Free educational DTH channels.' },
 ];
+
+const orderCards = [
+  { title: 'Watch orders', href: '/watch/order/', description: 'Watch orders for 20 franchises, with a watchlist.', icon: ListOrderedIcon, badge: 20, arrow: true },
+];
+const paidCards = paid.map((s) => ({
+  title: s.n,
+  href: s.u,
+  description: `Best for: ${s.best} ${s.p} ${s.ads}`,
+  icon: TvIcon,
+  badge: s.tag,
+}));
+const freeCards = free.map((s) => ({ title: s.n, href: s.u, description: s.d, icon: GiftIcon }));
+const learnCards = learn.map((s) => ({ title: s.n, href: s.u, description: s.d, icon: GraduationCapIcon }));
+const toc = [
+  { id: 'paid', label: 'Paid apps' },
+  { id: 'free', label: 'Free and legal' },
+  { id: 'learn', label: 'Learning video' },
+];
 ---
 
-<BaseLayout title="Watch" description="Reviews of the best legal places to watch in India, plus watch orders.">
-  <main class="mx-auto w-full max-w-4xl px-4 py-8">
-    <h1 class="text-3xl font-bold tracking-tight">Watch</h1>
-    <p class="mt-2 text-lg">The best legal places to watch in India. Use the official app or site. Do not use unofficial streams.</p>
-    <p class="mt-2"><a class="text-lg font-medium underline" href="/watch/order/">Watch orders for 20 franchises, with a watchlist</a></p>
-    <p class="mt-2 text-sm text-muted-foreground">Prices last checked {checked}. Prices change often. LIKELY means a third-party source; check the official page.</p>
+<BaseLayout title="Watch" description="Reviews of the best legal places to watch in India, plus watch orders." toc={toc}>
+  <h1 class="text-3xl font-bold tracking-tight">Watch</h1>
+  <p class="mt-2 text-lg">The best legal places to watch in India. Use the official app or site. Do not use unofficial streams.</p>
+  <p class="mt-2 text-sm text-muted-foreground">Prices last checked {checked}. Prices change often. LIKELY means a third-party source; check the official page.</p>
 
-    <h2 class="mt-8 text-2xl font-semibold">Paid apps</h2>
-    <ul class="mt-4 grid gap-3 sm:grid-cols-2">
-      {paid.map((s) => (
-        <li class="rounded-lg border p-4">
-          <a class="text-lg font-medium underline" rel="noopener" href={s.u}>{s.n}</a>
-          <p>{s.p}</p><p>{s.ads}</p><p>Best for: {s.best}</p>
-          <p class="text-sm text-muted-foreground">Evidence: {s.tag}</p>
-        </li>
-      ))}
-    </ul>
+  <div class="mt-6"><CardGrid items={orderCards} cols={2} label="Watch orders" /></div>
 
-    <h2 class="mt-8 text-2xl font-semibold">Free and legal</h2>
-    <ul class="mt-4 space-y-2">
-      {free.map((s) => <li><a class="underline" rel="noopener" href={s.u}>{s.n}</a>: {s.d}</li>)}
-    </ul>
+  <h2 id="paid" class="mt-8 text-2xl font-semibold">Paid apps</h2>
+  <div class="mt-4"><CardGrid items={paidCards} cols={2} label="Paid apps" /></div>
 
-    <h2 class="mt-8 text-2xl font-semibold">Learning video</h2>
-    <ul class="mt-4 space-y-2">
-      {learn.map((s) => <li><a class="underline" rel="noopener" href={s.u}>{s.n}</a>: {s.d}</li>)}
-    </ul>
-  </main>
+  <h2 id="free" class="mt-8 text-2xl font-semibold">Free and legal</h2>
+  <div class="mt-4"><CardGrid items={freeCards} cols={2} label="Free and legal" /></div>
+
+  <h2 id="learn" class="mt-8 text-2xl font-semibold">Learning video</h2>
+  <div class="mt-4"><CardGrid items={learnCards} cols={2} label="Learning video" /></div>
 </BaseLayout>
