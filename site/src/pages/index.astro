@@ -45,18 +45,18 @@ const toc = [
 ---
 
 <BaseLayout title="Watch" description="Reviews of the best legal places to watch in India, plus watch orders." toc={toc}>
-  <h1 class="text-3xl font-bold tracking-tight">Watch</h1>
-  <p class="mt-2 text-lg">The best legal places to watch in India. Use the official app or site. Do not use unofficial streams.</p>
+  <h1 class="text-balance text-3xl font-bold tracking-tight">Watch</h1>
+  <p class="oriz-reading mt-2">The best legal places to watch in India. Use the official app or site. Do not use unofficial streams.</p>
   <p class="mt-2 text-sm text-muted-foreground">Prices last checked {checked}. Prices change often. LIKELY means a third-party source; check the official page.</p>
 
   <div class="mt-6"><CardGrid items={orderCards} cols={2} label="Watch orders" /></div>
 
-  <h2 id="paid" class="mt-8 text-2xl font-semibold">Paid apps</h2>
+  <h2 id="paid" class="mt-8 scroll-mt-6 text-balance text-2xl font-semibold">Paid apps</h2>
   <div class="mt-4"><CardGrid items={paidCards} cols={2} label="Paid apps" /></div>
 
-  <h2 id="free" class="mt-8 text-2xl font-semibold">Free and legal</h2>
+  <h2 id="free" class="mt-8 scroll-mt-6 text-balance text-2xl font-semibold">Free and legal</h2>
   <div class="mt-4"><CardGrid items={freeCards} cols={2} label="Free and legal" /></div>
 
-  <h2 id="learn" class="mt-8 text-2xl font-semibold">Learning video</h2>
+  <h2 id="learn" class="mt-8 scroll-mt-6 text-balance text-2xl font-semibold">Learning video</h2>
   <div class="mt-4"><CardGrid items={learnCards} cols={2} label="Learning video" /></div>
 </BaseLayout>

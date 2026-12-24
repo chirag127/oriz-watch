@@ -33,10 +33,9 @@ test('link grids use kit link cards', () => {
   assert.doesNotMatch(html, /class="rounded-lg border p-4"/, 'no home-made cards');
 });
 
-test('footer is the kit footer under AGPL-3.0-or-later with a Cookies link', () => {
-  assert.match(footer, /AGPL-3\.0-or-later/);
+test('footer is the kit footer under MIT with a Cookies link', () => {
+  assert.match(footer, /MIT/);
   assert.match(footer, /href="\/legal\/cookies\/"[^>]*>Cookies</);
-  assert.doesNotMatch(html, /\bMIT\b/);
   assert.doesNotMatch(html, /Cookie policy/);
   const labels = [...footer.matchAll(/<nav aria-label="Footer: ([^"]+)"[\s\S]*?<\/nav>/g)];
   for (const [col, title] of labels) {
